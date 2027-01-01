@@ -31,11 +31,11 @@ internal static time.Duration closeGracePeriod => /* 10 * time.Second */ 1000000
 internal static void pumpStdin(ж<websocket.Conn> Ꮡws, Δio.Writer w) { GoFrame ᒐ = default; try {
     ref var ws = ref Ꮡws.DerefOrNull();
 
-    defer(() => Ꮡws.Value.Close(), ref ᒐ);
+    defer(() => Ꮡws.Close(), ref ᒐ);
     ws.SetReadLimit(maxMessageSize);
     ws.SetReadDeadline(time.Now().Add(pongWait));
     ws.SetPongHandler([GoFunc("pumpStdin.func1")] (@string _Δp0) => {
-        Ꮡws.Value.SetReadDeadline(time.Now().Add(pongWait));
+        Ꮡws.SetReadDeadline(time.Now().Add(pongWait));
         return default;
     });
     for (;;) {

@@ -58,11 +58,11 @@ internal static partial (slice<byte>, time.Time, error) readFileIfModified(time.
 internal static void reader(ж<websocket.Conn> Ꮡws) { GoFrame ᒐ = default; try {
     ref var ws = ref Ꮡws.DerefOrNull();
 
-    defer(() => Ꮡws.Value.Close(), ref ᒐ);
+    defer(() => Ꮡws.Close(), ref ᒐ);
     ws.SetReadLimit(512);
     ws.SetReadDeadline(time.Now().Add(pongWait));
     ws.SetPongHandler([GoFunc("reader.func1")] (@string _Δp0) => {
-        Ꮡws.Value.SetReadDeadline(time.Now().Add(pongWait));
+        Ꮡws.SetReadDeadline(time.Now().Add(pongWait));
         return default;
     });
     for (;;) {
@@ -84,7 +84,7 @@ internal static void writer(ж<websocket.Conn> Ꮡws, time.Time lastMod) { GoFra
     defer([GoFunc("writer.func1")] () => {
         pingTickerʗ1.Stop();
         fileTickerʗ1.Stop();
-        Ꮡws.Value.Close();
+        Ꮡws.Close();
     }, ref ᒐ);
     for (;;) {
         var selᴛ1 = fileTicker.C;
